@@ -1,0 +1,47 @@
+managed implementation in class zbp_r_abg_atc_carga unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_ABG_ATC_CARGA alias Carga
+persistent table zabg_atc_carga
+draft table zabg_atc_carga_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly ) CargaId;
+  field ( readonly ) Estado, FilasLeidas, Mensaje,
+                     CreatedBy, CreatedAt, LocalLastChangedBy,
+                     LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) Descripcion;
+
+  determination setEstadoInicial on modify { create; }
+  validation validarArchivo on save { create; field Archivo; }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare { validation validarArchivo; }
+
+  mapping for zabg_atc_carga
+  {
+    CargaId            = carga_id;
+    Descripcion        = descripcion;
+    Archivo            = archivo;
+    ArchivoMime        = archivo_mime;
+    ArchivoNombre      = archivo_nombre;
+    Estado             = estado;
+    FilasLeidas        = filas_leidas;
+    Mensaje            = mensaje;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+}

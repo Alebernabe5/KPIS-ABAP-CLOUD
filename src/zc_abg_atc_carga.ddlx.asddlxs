@@ -1,0 +1,64 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Carga de ATC',
+                typeNamePlural: 'Cargas de ATC',
+                title:       { type: #STANDARD, value: 'Descripcion' },
+                description: { type: #STANDARD, value: 'ArchivoNombre' } },
+  presentationVariant: [{ sortOrder: [{ by: 'CreatedAt', direction: #DESC }] }]
+}
+annotate entity ZC_ABG_ATC_CARGA with
+{
+  @UI.facet: [
+    { id: 'General',  purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'Datos de la carga', position: 10 },
+    { id: 'Proceso',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Proceso', label: 'Resultado del proceso', position: 20 },
+    { id: 'Auditoria', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Auditoria', label: 'Auditoría', position: 30 } ]
+  @UI.hidden: true
+  CargaId;
+
+  @UI: { lineItem:       [{ position: 10, importance: #HIGH }],
+         identification: [{ position: 10 }],
+         selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'Descripción'
+  Descripcion;
+
+  @UI: { lineItem:       [{ position: 20, importance: #HIGH }],
+         identification: [{ position: 20 }] }
+  @EndUserText.label: 'Archivo ATC'
+  Archivo;
+
+  @UI.hidden: true
+  ArchivoMime;
+
+  @EndUserText.label: 'Nombre del archivo'
+  ArchivoNombre;
+
+  @UI: { lineItem:       [{ position: 30, importance: #HIGH, criticality: 'EstadoCriticality' }],
+         fieldGroup:     [{ qualifier: 'Proceso', position: 10, criticality: 'EstadoCriticality' }],
+         selectionField: [{ position: 20 }] }
+  Estado;
+
+  @UI.hidden: true
+  EstadoCriticality;
+
+  @UI: { lineItem:   [{ position: 40, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Proceso', position: 20 }] }
+  @EndUserText.label: 'Filas leídas'
+  FilasLeidas;
+
+  @UI.fieldGroup: [{ qualifier: 'Proceso', position: 30 }]
+  @EndUserText.label: 'Mensaje'
+  Mensaje;
+
+  @UI: { lineItem:   [{ position: 50, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Auditoria', position: 10 }] }
+  @EndUserText.label: 'Subido por'
+  CreatedBy;
+
+  @UI: { lineItem:   [{ position: 60, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Auditoria', position: 20 }] }
+  @EndUserText.label: 'Fecha de subida'
+  CreatedAt;
+}

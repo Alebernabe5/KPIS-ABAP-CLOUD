@@ -1,0 +1,5 @@
+CLASS zbp_r_abg_atc_carga DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_abg_atc_carga.
+ENDCLASS.
+
+CLASS zbp_r_abg_atc_carga IMPLEMENTATION.
+ENDCLASS.

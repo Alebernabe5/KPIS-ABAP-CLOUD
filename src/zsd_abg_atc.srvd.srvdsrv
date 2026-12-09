@@ -1,0 +1,4 @@
+@EndUserText.label: 'ATC: servicio de la app'
+define service ZSD_ABG_ATC {
+  expose ZC_ABG_ATC_CARGA as Carga;
+}
