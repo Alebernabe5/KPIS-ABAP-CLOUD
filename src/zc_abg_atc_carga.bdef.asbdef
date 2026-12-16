@@ -7,6 +7,7 @@ define behavior for ZC_ABG_ATC_CARGA alias Carga
   use create;
   use update;
   use delete;
+  use action procesar;
 
   use action Activate;
   use action Discard;

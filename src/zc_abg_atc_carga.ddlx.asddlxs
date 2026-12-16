@@ -9,17 +9,45 @@
 annotate entity ZC_ABG_ATC_CARGA with
 {
   @UI.facet: [
-    { id: 'General',  purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+    // ---------- Cabecera: KPIs ----------
+    { id: 'KpiTotal',      purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'HorasTotal',      position: 10 },
+    { id: 'KpiP1',         purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'HorasP1',         position: 20 },
+    { id: 'KpiP2',         purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'HorasP2',         position: 30 },
+    { id: 'KpiP3',         purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'HorasP3',         position: 40 },
+    { id: 'KpiDecisiones', purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'HorasDecisiones', position: 50 },
+    { id: 'KpiHallazgos',  purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'Hallazgos',       position: 60 },
+    { id: 'KpiCobertura',  purpose: #HEADER, type: #DATAPOINT_REFERENCE,
+      targetQualifier: 'Cobertura',       position: 70 },
+
+    // ---------- Secciones ----------
+    { id: 'General',   purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
       label: 'Datos de la carga', position: 10 },
-    { id: 'Proceso',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+    { id: 'Proceso',   purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
       targetQualifier: 'Proceso', label: 'Resultado del proceso', position: 20 },
+    { id: 'Categorias', purpose: #STANDARD, type: #PRESENTATIONVARIANT_REFERENCE,
+      targetElement: '_Categorias', targetQualifier: 'Orden',
+      label: 'Horas por categoría', position: 21 },
+    { id: 'Paquetes',   purpose: #STANDARD, type: #PRESENTATIONVARIANT_REFERENCE,
+      targetElement: '_Paquetes', targetQualifier: 'Orden',
+      label: 'Horas por paquete', position: 22 },
+    { id: 'Hallazgos', purpose: #STANDARD, type: #PRESENTATIONVARIANT_REFERENCE,
+      targetElement: '_Hallazgos', targetQualifier: 'Orden',
+      label: 'Hallazgos', position: 25 },
     { id: 'Auditoria', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
       targetQualifier: 'Auditoria', label: 'Auditoría', position: 30 } ]
   @UI.hidden: true
   CargaId;
 
-  @UI: { lineItem:       [{ position: 10, importance: #HIGH }],
-         identification: [{ position: 10 }],
+  @UI: { lineItem:       [{ position: 10, importance: #HIGH },
+                          { type: #FOR_ACTION, dataAction: 'procesar', label: 'Procesar' }],
+         identification: [{ position: 10 },
+                          { type: #FOR_ACTION, dataAction: 'procesar', label: 'Procesar' }],
          selectionField: [{ position: 10 }] }
   @EndUserText.label: 'Descripción'
   Descripcion;
@@ -42,6 +70,40 @@ annotate entity ZC_ABG_ATC_CARGA with
 
   @UI.hidden: true
   EstadoCriticality;
+
+  @UI: { lineItem:   [{ position: 35, importance: #HIGH }],
+         dataPoint:  { qualifier: 'HorasTotal', title: 'Horas totales' } }
+  @EndUserText.label: 'Horas totales'
+  HorasTotal;
+
+  @UI.dataPoint: { qualifier: 'HorasP1', title: 'Prioridad 1 (h)' }
+  @EndUserText.label: 'Horas prioridad 1'
+  HorasP1;
+
+  @UI.dataPoint: { qualifier: 'HorasP2', title: 'Prioridad 2 (h)' }
+  @EndUserText.label: 'Horas prioridad 2'
+  HorasP2;
+
+  @UI.dataPoint: { qualifier: 'HorasP3', title: 'Prioridad 3 (h)' }
+  @EndUserText.label: 'Horas prioridad 3'
+  HorasP3;
+
+  @UI.dataPoint: { qualifier: 'HorasDecisiones', title: 'Decisiones funcionales (h)' }
+  @EndUserText.label: 'Horas de decisiones'
+  HorasDecisiones;
+
+  @UI: { lineItem:   [{ position: 37, importance: #MEDIUM }],
+         dataPoint:  { qualifier: 'Hallazgos', title: 'Hallazgos' } }
+  @EndUserText.label: 'Hallazgos'
+  Hallazgos;
+
+  @UI.fieldGroup: [{ qualifier: 'Proceso', position: 25 }]
+  @EndUserText.label: 'Decisiones funcionales'
+  Decisiones;
+
+  @UI.dataPoint: { qualifier: 'Cobertura', title: 'Cobertura del catálogo (%)' }
+  @EndUserText.label: 'Cobertura (%)'
+  Cobertura;
 
   @UI: { lineItem:   [{ position: 40, importance: #MEDIUM }],
          fieldGroup: [{ qualifier: 'Proceso', position: 20 }] }

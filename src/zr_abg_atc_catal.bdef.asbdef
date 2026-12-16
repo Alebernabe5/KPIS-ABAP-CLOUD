@@ -1,0 +1,52 @@
+managed implementation in class zbp_r_abg_atc_catal unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_ABG_ATC_CATAL alias Catalogo
+persistent table zabg_atc_catal
+draft table zabg_atc_catal_d
+lock master total etag LastChangedAt
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  update;
+
+  action ( features : instance ) validar result [1] $self;
+
+  field ( readonly ) CatalogoId, CheckTitle, CheckMessage, Origen, Validado,
+                     ValidadoCriticality, CategoriaTexto, VecesVisto,
+                     ImpactoHallazgos, ImpactoFilas, ImpactoHoras, MinutosRealesTotal, Cierres,
+                     MinutosRealesMedia, CreatedBy, CreatedAt,
+                     LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) Categoria, MinutosBase, MinutosAdicional;
+
+  determination marcarManual on modify { field Categoria, MinutosBase, MinutosAdicional, Solucion; }
+  validation validarMinutos on save { field MinutosBase, MinutosAdicional; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation validarMinutos; }
+
+  mapping for zabg_atc_catal
+  {
+    CatalogoId         = catalogo_id;
+    CheckTitle         = check_title;
+    CheckMessage       = check_message;
+    Categoria          = categoria;
+    MinutosBase        = minutos_base;
+    MinutosAdicional   = minutos_adicional;
+    Solucion           = solucion;
+    Origen             = origen;
+    Validado           = validado;
+    VecesVisto         = veces_visto;
+    MinutosRealesTotal = minutos_reales_total;
+    Cierres            = cierres;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+}

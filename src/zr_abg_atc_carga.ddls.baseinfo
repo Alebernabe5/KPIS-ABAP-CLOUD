@@ -3,10 +3,14 @@
 {
 "FROM":
 [
+"ZI_ABG_ATC_CARGA_RES",
 "ZABG_ATC_CARGA"
 ],
 "ASSOCIATED":
-[],
+[
+"ZI_ABG_ATC_CARGA_RES",
+"ZR_ABG_ATC_HALL"
+],
 "BASE":
 [],
 "ANNO_REF":

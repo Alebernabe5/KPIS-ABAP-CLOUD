@@ -1,0 +1,121 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Error del catálogo',
+                typeNamePlural: 'Catálogo de errores ATC',
+                title:       { type: #STANDARD, value: 'CheckMessage' },
+                description: { type: #STANDARD, value: 'CheckTitle' } },
+    presentationVariant: [{ sortOrder: [ { by: 'Validado',     direction: #ASC  },
+                                       { by: 'ImpactoHoras', direction: #DESC } ],
+                          visualizations: [{ type: #AS_LINEITEM }] }]
+}
+annotate entity ZC_ABG_ATC_CATAL with
+{
+  @UI.facet: [
+    { id: 'Error',      purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Error',      label: 'Error ATC',               position: 10 },
+    { id: 'Estimacion', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Estimacion', label: 'Estimación de tiempo',    position: 20 },
+    { id: 'Solucion',   purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Solucion',   label: 'Solución propuesta',      position: 30 },
+    { id: 'Uso',        purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Uso',        label: 'Uso y tiempos reales',    position: 40 },
+    { id: 'Auditoria',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Auditoria',  label: 'Auditoría',               position: 50 } ]
+
+  @UI.hidden: true
+  CatalogoId;
+
+  @UI: { lineItem:       [{ position: 10, importance: #HIGH, criticality: 'ValidadoCriticality' },
+                          { type: #FOR_ACTION, dataAction: 'validar', label: 'Validar' }],
+         identification: [{ type: #FOR_ACTION, dataAction: 'validar', label: 'Validar' }],
+         fieldGroup:     [{ qualifier: 'Estimacion', position: 50, criticality: 'ValidadoCriticality' }],
+         selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'Validado'
+  Validado;
+
+  @UI.hidden: true
+  ValidadoCriticality;
+
+  @UI: { lineItem:       [{ position: 20, importance: #MEDIUM }],
+         fieldGroup:     [{ qualifier: 'Error', position: 10 }],
+         selectionField: [{ position: 40 }] }
+  @EndUserText.label: 'Check ATC'
+  CheckTitle;
+
+  @UI: { lineItem:   [{ position: 30, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Error', position: 20 }] }
+  @EndUserText.label: 'Mensaje ATC'
+  CheckMessage;
+
+  @UI.textArrangement: #TEXT_FIRST
+  @UI: { lineItem:       [{ position: 40, importance: #HIGH }],
+         fieldGroup:     [{ qualifier: 'Estimacion', position: 10 }],
+         selectionField: [{ position: 30 }] }
+  @EndUserText.label: 'Categoría'
+  Categoria;
+
+  @UI.hidden: true
+  CategoriaTexto;
+
+  @UI: { lineItem:   [{ position: 50, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Estimacion', position: 20 }] }
+  @EndUserText.label: 'Minutos 1ª aparición'
+  MinutosBase;
+
+  @UI: { lineItem:   [{ position: 60, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Estimacion', position: 30 }] }
+  @EndUserText.label: 'Minutos por repetición'
+  MinutosAdicional;
+
+  @UI: { lineItem:       [{ position: 70, importance: #MEDIUM }],
+         fieldGroup:     [{ qualifier: 'Estimacion', position: 40 }],
+         selectionField: [{ position: 20 }] }
+  @EndUserText.label: 'Origen del tiempo'
+  Origen;
+
+  @UI: { lineItem:   [{ position: 80, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Uso', position: 10 }] }
+  @EndUserText.label: 'Cargas en que aparece'
+  VecesVisto;
+  
+  @UI: { lineItem:   [{ position: 45, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Uso', position: 5 }] }
+  @EndUserText.label: 'Horas (última carga)'
+  impactohoras;
+
+  @UI: { lineItem:   [{ position: 47, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Uso', position: 6 }] }
+  @EndUserText.label: 'Hallazgos (última carga)'
+  impactohallazgos;
+
+  @UI.fieldGroup: [{ qualifier: 'Uso', position: 7 }]
+  @EndUserText.label: 'Filas ATC (última carga)'
+  impactofilas;
+
+  @UI: { fieldGroup:    [{ qualifier: 'Solucion', position: 10 }],
+         multiLineText: true }
+  @EndUserText.label: 'Solución'
+  Solucion;
+
+  @UI.fieldGroup: [{ qualifier: 'Uso', position: 20 }]
+  @EndUserText.label: 'Hallazgos cerrados'
+  Cierres;
+
+  @UI.hidden: true
+  MinutosRealesMedia;
+
+  @UI.hidden: true
+  MinutosRealesTotal;
+
+  @UI.fieldGroup: [{ qualifier: 'Auditoria', position: 10 }]
+  @EndUserText.label: 'Creado'
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'Auditoria', position: 20 }]
+  @EndUserText.label: 'Modificado por'
+  LocalLastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'Auditoria', position: 30 }]
+  @EndUserText.label: 'Modificado el'
+  LocalLastChangedAt;
+}

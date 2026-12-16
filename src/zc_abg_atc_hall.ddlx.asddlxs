@@ -1,0 +1,119 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Hallazgo',
+                typeNamePlural: 'Hallazgos',
+                title:       { type: #STANDARD, value: 'ObjectName' },
+                description: { type: #STANDARD, value: 'CheckMessage' } },
+  presentationVariant: [
+    { sortOrder: [ { by: 'Prioridad',        direction: #ASC  },
+                   { by: 'MinutosEstimados', direction: #DESC } ],
+      visualizations: [{ type: #AS_LINEITEM }] },
+    { qualifier: 'Orden',
+      sortOrder: [ { by: 'Prioridad',        direction: #ASC  },
+                   { by: 'MinutosEstimados', direction: #DESC } ],
+      visualizations: [{ type: #AS_LINEITEM }] } ]
+}
+annotate entity ZC_ABG_ATC_HALL with
+{
+  @UI.facet: [
+    { id: 'Hallazgo', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Hallazgo', label: 'Hallazgo', position: 10 },
+    { id: 'Tiempo',   purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Tiempo',   label: 'Estimación y solución', position: 20 } ]
+  @UI.hidden: true
+  HallazgoId;
+
+  @UI.hidden: true
+  CargaId;
+
+  @UI.hidden: true
+  CatalogoId;
+
+  @UI: { lineItem:   [{ position: 10, importance: #HIGH, criticality: 'PrioridadCriticality' }],
+         fieldGroup: [{ qualifier: 'Hallazgo', position: 10, criticality: 'PrioridadCriticality' }],
+        selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'Prioridad'
+  Prioridad;
+
+  @UI.hidden: true
+  PrioridadCriticality;
+
+  @UI: { lineItem:   [{ position: 20, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Hallazgo', position: 20 }] ,
+        selectionField: [{ position: 20 }]}
+  @EndUserText.label: 'Tipo de tarea'
+  TipoTarea;
+
+  @UI: { lineItem:   [{ position: 30, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Hallazgo', position: 30 }],
+        selectionField: [{ position: 50 }] }
+  @EndUserText.label: 'Objeto'
+  ObjectName;
+
+  @UI: { lineItem:   [{ position: 40, importance: #LOW }],
+         fieldGroup: [{ qualifier: 'Hallazgo', position: 40 }] }
+  @EndUserText.label: 'Tipo'
+  ObjectType;
+
+  @UI.fieldGroup: [{ qualifier: 'Hallazgo', position: 50 }]
+  @EndUserText.label: 'Check ATC'
+  CheckTitle;
+
+  @UI: { lineItem:   [{ position: 50, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Hallazgo', position: 60 }] }
+  @EndUserText.label: 'Mensaje ATC'
+  CheckMessage;
+
+  @UI: { lineItem:   [{ position: 60, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Tiempo', position: 10 }],
+        selectionField: [{ position: 30 }] }
+  @EndUserText.label: 'Categoría'
+  Categoria;
+
+  @UI: { lineItem:   [{ position: 70, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Tiempo', position: 20 }] }
+  @EndUserText.label: 'Ocurrencias'
+  Ocurrencias;
+
+  @UI.fieldGroup: [{ qualifier: 'Tiempo', position: 30 }]
+  @EndUserText.label: 'Minutos estimados'
+  MinutosEstimados;
+
+  @UI: { lineItem:   [{ position: 80, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Tiempo', position: 40 }] }
+  @EndUserText.label: 'Horas estimadas'
+  HorasEstimadas;
+
+  @UI: { lineItem:   [{ position: 90, importance: #LOW }],
+         fieldGroup: [{ qualifier: 'Hallazgo', position: 70 }],
+        selectionField: [{ position: 40 }] }
+  @EndUserText.label: 'Paquete'
+  Paquete;
+
+  @UI: { lineItem:   [{ position: 100, importance: #LOW }],
+         fieldGroup: [{ qualifier: 'Hallazgo', position: 80 }] }
+  @EndUserText.label: 'Nota SAP'
+  NotaSap;
+
+  @UI.fieldGroup: [{ qualifier: 'Hallazgo', position: 90 }]
+  @EndUserText.label: 'Título de la nota'
+  NotaTexto;
+
+  @UI.fieldGroup: [{ qualifier: 'Tiempo', position: 50 }]
+  @EndUserText.label: 'Solución propuesta'
+  Solucion;
+
+  @UI.fieldGroup: [{ qualifier: 'Tiempo', position: 60 }]
+  @EndUserText.label: 'Comentario'
+  Comentario;
+
+    @UI.textArrangement: #TEXT_ONLY
+  @UI: { lineItem:       [{ position: 85, importance: #MEDIUM }],
+         fieldGroup:     [{ qualifier: 'Tiempo', position: 70 }],
+         selectionField: [{ position: 60 }] }
+  @EndUserText.label: 'Origen del tiempo'
+  Origen;
+
+  @UI.hidden: true
+  OrigenTexto;
+}

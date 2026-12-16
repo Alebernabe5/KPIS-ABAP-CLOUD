@@ -1,0 +1,5 @@
+CLASS zbp_r_abg_atc_catal DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_abg_atc_catal.
+ENDCLASS.
+
+CLASS zbp_r_abg_atc_catal IMPLEMENTATION.
+ENDCLASS.

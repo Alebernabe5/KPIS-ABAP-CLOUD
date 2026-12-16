@@ -1,0 +1,5 @@
+@EndUserText.label: 'ATC: catálogo de errores y notas SAP'
+define service ZSD_ABG_ATC_CATAL {
+  expose ZC_ABG_ATC_CATAL as Catalogo;
+  expose ZC_ABG_ATC_NOTA  as Nota;
+}

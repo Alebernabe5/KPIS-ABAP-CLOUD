@@ -1,4 +1,4 @@
-managed implementation in class zbp_r_abg_atc_carga unique;
+managed with additional save implementation in class zbp_r_abg_atc_carga unique;
 strict ( 2 );
 with draft;
 
@@ -13,8 +13,12 @@ authorization master ( global )
   update;
   delete;
 
+  action procesar result [1] $self;
+
   field ( numbering : managed, readonly ) CargaId;
-  field ( readonly ) Estado, FilasLeidas, Mensaje,
+  field ( readonly ) Estado, EstadoCriticality, FilasLeidas, Mensaje,
+                     Hallazgos, Decisiones, HorasTotal, HorasP1, HorasP2, HorasP3,
+                     HorasDecisiones, Cobertura,
                      CreatedBy, CreatedAt, LocalLastChangedBy,
                      LocalLastChangedAt, LastChangedAt;
   field ( mandatory ) Descripcion;

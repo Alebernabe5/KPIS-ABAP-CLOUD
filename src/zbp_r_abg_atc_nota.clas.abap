@@ -1,0 +1,5 @@
+CLASS zbp_r_abg_atc_nota DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_abg_atc_nota.
+ENDCLASS.
+
+CLASS zbp_r_abg_atc_nota IMPLEMENTATION.
+ENDCLASS.

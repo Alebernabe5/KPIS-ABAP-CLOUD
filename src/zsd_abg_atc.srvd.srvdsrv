@@ -1,4 +1,7 @@
 @EndUserText.label: 'ATC: servicio de la app'
 define service ZSD_ABG_ATC {
-  expose ZC_ABG_ATC_CARGA as Carga;
+  expose ZC_ABG_ATC_CARGA     as Carga;
+  expose ZC_ABG_ATC_HALL      as Hallazgo;
+  expose ZC_ABG_ATC_CARGA_CAT as HorasCategoria;
+  expose ZC_ABG_ATC_CARGA_PAQ as HorasPaquete;
 }

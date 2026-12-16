@@ -41,6 +41,13 @@
      <DOMVALUE_L>I</DOMVALUE_L>
      <DDTEXT>IA</DDTEXT>
     </DD07V>
+    <DD07V>
+     <DOMNAME>ZD_ABG_ATC_ORIGEN</DOMNAME>
+     <VALPOS>0005</VALPOS>
+     <DDLANGUAGE>S</DDLANGUAGE>
+     <DOMVALUE_L>R</DOMVALUE_L>
+     <DDTEXT>Reglas</DDTEXT>
+    </DD07V>
    </DD07V_TAB>
   </asx:values>
  </asx:abap>

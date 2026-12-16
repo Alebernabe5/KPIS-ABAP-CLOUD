@@ -1,0 +1,107 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Nota SAP',
+                typeNamePlural: 'Notas SAP de la ATC',
+                title:       { type: #STANDARD, value: 'NotaSap' },
+                description: { type: #STANDARD, value: 'NotaTexto' } },
+  presentationVariant: [{ sortOrder: [ { by: 'Validado',     direction: #ASC  },
+                                       { by: 'MinutosExtra', direction: #DESC },
+                                       { by: 'ImpactoHallazgos', direction: #DESC } ],
+                          visualizations: [{ type: #AS_LINEITEM }] }]
+}
+annotate entity ZC_ABG_ATC_NOTA with
+{
+  @UI.facet: [
+    { id: 'Nota',       purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Nota',       label: 'Nota SAP',                 position: 10 },
+    { id: 'Decision',   purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Decision',   label: 'Decisión funcional',       position: 20 },
+    { id: 'Solucion',   purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Solucion',   label: 'Solución propuesta',       position: 30 },
+    { id: 'Uso',        purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Uso',        label: 'Impacto en la última carga', position: 40 },
+    { id: 'Auditoria',  purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'Auditoria',  label: 'Auditoría',                position: 50 } ]
+
+  @UI: { lineItem:       [{ position: 10, importance: #HIGH, criticality: 'ValidadoCriticality' },
+                          { type: #FOR_ACTION, dataAction: 'validar', label: 'Validar' }],
+         identification: [{ type: #FOR_ACTION, dataAction: 'validar', label: 'Validar' }],
+         fieldGroup:     [{ qualifier: 'Decision', position: 40, criticality: 'ValidadoCriticality' }],
+         selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'Validado'
+  Validado;
+
+  @UI.hidden: true
+  ValidadoCriticality;
+
+  @UI: { lineItem:       [{ position: 20, importance: #HIGH }],
+         fieldGroup:     [{ qualifier: 'Nota', position: 10 }],
+         selectionField: [{ position: 40 }] }
+  @EndUserText.label: 'Nota SAP'
+  NotaSap;
+
+  @UI: { lineItem:   [{ position: 30, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Nota', position: 20 }] }
+  @EndUserText.label: 'Título de la nota'
+  NotaTexto;
+
+  @UI: { lineItem:       [{ position: 40, importance: #HIGH, criticality: 'TipoNotaCriticality' }],
+         fieldGroup:     [{ qualifier: 'Decision', position: 10, criticality: 'TipoNotaCriticality' }],
+         selectionField: [{ position: 20 }] }
+  @EndUserText.label: 'Tipo'
+  TipoNota;
+
+  @UI.hidden: true
+  TipoNotaCriticality;
+
+  @UI: { lineItem:   [{ position: 50, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Decision', position: 20 }] }
+  @EndUserText.label: 'Minutos de decisión'
+  MinutosExtra;
+
+  @UI: { lineItem:   [{ position: 60, importance: #HIGH }],
+         fieldGroup: [{ qualifier: 'Uso', position: 10 }] }
+  @EndUserText.label: 'Objetos afectados (última carga)'
+  ImpactoObjetos;
+
+  @UI: { lineItem:   [{ position: 70, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Uso', position: 20 }] }
+  @EndUserText.label: 'Hallazgos (última carga)'
+  ImpactoHallazgos;
+
+  @UI: { lineItem:   [{ position: 80, importance: #MEDIUM }],
+         fieldGroup: [{ qualifier: 'Uso', position: 30 }] }
+  @EndUserText.label: 'Horas de decisión (última carga)'
+  ImpactoHoras;
+
+  @UI: { lineItem:       [{ position: 90, importance: #LOW }],
+         fieldGroup:     [{ qualifier: 'Decision', position: 30 }],
+         selectionField: [{ position: 30 }] }
+  @EndUserText.label: 'Origen del tiempo'
+  Origen;
+
+  @UI.fieldGroup: [{ qualifier: 'Nota', position: 30 }]
+  @EndUserText.label: 'Componente'
+  Componente;
+
+  @UI.fieldGroup: [{ qualifier: 'Nota', position: 40 }]
+  @EndUserText.label: 'Categoría de simplificación'
+  CategoriaSimplif;
+
+  @UI: { fieldGroup:    [{ qualifier: 'Solucion', position: 10 }],
+         multiLineText: true }
+  @EndUserText.label: 'Solución'
+  Solucion;
+
+  @UI.fieldGroup: [{ qualifier: 'Auditoria', position: 10 }]
+  @EndUserText.label: 'Creado'
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'Auditoria', position: 20 }]
+  @EndUserText.label: 'Modificado por'
+  LocalLastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'Auditoria', position: 30 }]
+  @EndUserText.label: 'Modificado el'
+  LocalLastChangedAt;
+}

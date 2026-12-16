@@ -1,0 +1,46 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Paquete',
+                typeNamePlural: 'Horas por paquete',
+                title: { type: #STANDARD, value: 'Paquete' } },
+  presentationVariant: [
+    { qualifier: 'Orden',
+      sortOrder: [{ by: 'Horas', direction: #DESC }],
+      visualizations: [{ type: #AS_LINEITEM }] } ]
+}
+annotate entity ZC_ABG_ATC_CARGA_PAQ with
+{
+  @UI.hidden: true
+  CargaId;
+
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @EndUserText.label: 'Paquete'
+  Paquete;
+
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @EndUserText.label: 'Horas'
+  Horas;
+
+  @UI.lineItem: [{ position: 30, importance: #HIGH }]
+  @EndUserText.label: '% de las correcciones'
+  Porcentaje;
+
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @EndUserText.label: 'Horas prioridad 1'
+  HorasP1;
+
+  @UI.lineItem: [{ position: 50, importance: #MEDIUM }]
+  @EndUserText.label: 'Objetos'
+  Objetos;
+
+  @UI.lineItem: [{ position: 60, importance: #MEDIUM }]
+  @EndUserText.label: 'Hallazgos'
+  Hallazgos;
+
+  @UI.lineItem: [{ position: 70, importance: #LOW }]
+  @EndUserText.label: 'Filas ATC'
+  Filas;
+
+  @UI.hidden: true
+  Minutos;
+}

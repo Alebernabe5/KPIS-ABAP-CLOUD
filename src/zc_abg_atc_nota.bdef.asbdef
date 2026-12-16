@@ -1,0 +1,15 @@
+projection;
+strict ( 2 );
+use draft;
+
+define behavior for ZC_ABG_ATC_NOTA alias Nota
+{
+  use update;
+  use action validar;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+}
